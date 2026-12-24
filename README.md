@@ -1,3 +1,5 @@
+![Makeian: editor visual de automatizaciones](.github/cover.webp)
+
 # Makeian
 
 [![CI](https://github.com/iaaan12/makeian/actions/workflows/ci.yml/badge.svg)](https://github.com/iaaan12/makeian/actions/workflows/ci.yml)
