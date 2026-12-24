@@ -1,0 +1,64 @@
+id: gmail
+name: Gmail
+version: 1.0.0
+description: Gmail API actions and searches using a stored OAuth2/Bearer token.
+auth:
+  - type: oauth2
+    label: OAuth2 token set
+    authorizationUrl: https://accounts.google.com/o/oauth2/v2/auth
+    tokenUrl: https://oauth2.googleapis.com/token
+    scopes:
+      - https://www.googleapis.com/auth/gmail.modify
+      - https://www.googleapis.com/auth/gmail.send
+  - type: bearer
+    label: Existing access token
+modules:
+  - id: search_messages
+    name: Search messages
+    kind: search
+    connection: required
+    connectionAuth: [oauth2, bearer]
+    input:
+      - { name: userId, label: User ID, type: string, required: true, default: me }
+      - { name: q, label: Gmail query, type: string }
+      - { name: maxResults, label: Max results, type: number, default: 20 }
+    output:
+      - { name: body, label: Gmail response, type: object }
+    http:
+      method: GET
+      url: https://gmail.googleapis.com/gmail/v1/users/{userId}/messages
+      query: { q: q, maxResults: maxResults }
+      responseType: json
+  - id: get_message
+    name: Get message
+    kind: action
+    connection: required
+    connectionAuth: [oauth2, bearer]
+    input:
+      - { name: userId, label: User ID, type: string, required: true, default: me }
+      - { name: messageId, label: Message ID, type: string, required: true }
+      - { name: format, label: Format, type: string, default: full }
+    output:
+      - { name: body, label: Message, type: object }
+    http:
+      method: GET
+      url: https://gmail.googleapis.com/gmail/v1/users/{userId}/messages/{messageId}
+      query: { format: format }
+      responseType: json
+  - id: send_raw
+    name: Send raw message
+    kind: action
+    connection: required
+    connectionAuth: [oauth2, bearer]
+    description: Sends RFC 2822 content already encoded as Gmail API base64url in body.raw.
+    input:
+      - { name: userId, label: User ID, type: string, required: true, default: me }
+      - { name: body, label: Gmail send body, type: object, required: true, credentialSurface: body }
+    output:
+      - { name: body, label: Sent message, type: object }
+    http:
+      method: POST
+      url: https://gmail.googleapis.com/gmail/v1/users/{userId}/messages/send
+      bodyParam: body
+      bodyMode: json
+      responseType: json

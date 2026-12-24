@@ -1,0 +1,46 @@
+id: shopify
+name: Shopify
+version: 1.0.0
+description: Shopify Admin REST and Storefront GraphQL calls.
+auth:
+  - type: bearer
+    label: Bearer token
+  - type: customHeaders
+    label: Shopify token header
+modules:
+  - id: admin_request
+    name: Admin API request
+    kind: action
+    connection: required
+    connectionAuth: [bearer, customHeaders]
+    input:
+      - { name: method, label: Method, type: string, required: true, default: GET, options: [{ label: GET, value: GET }, { label: POST, value: POST }, { label: PUT, value: PUT }, { label: PATCH, value: PATCH }, { label: DELETE, value: DELETE }] }
+      - { name: shop, label: Shop domain, type: string, required: true }
+      - { name: apiVersion, label: API version, type: string, required: true, default: 2026-07 }
+      - { name: path, label: REST path, type: string, required: true, credentialSurface: url }
+      - { name: body, label: Request body, type: object, credentialSurface: body }
+    output:
+      - { name: body, label: Shopify response, type: any }
+    http:
+      method: "{method}"
+      url: https://{shop}/admin/api/{apiVersion}/{+path}
+      bodyParam: body
+      bodyMode: json
+      responseType: json
+  - id: storefront_graphql
+    name: Storefront GraphQL
+    kind: action
+    connection: required
+    connectionAuth: [bearer, customHeaders]
+    input:
+      - { name: shop, label: Shop domain, type: string, required: true }
+      - { name: apiVersion, label: API version, type: string, required: true, default: 2026-07 }
+      - { name: body, label: GraphQL body, type: object, required: true, credentialSurface: body }
+    output:
+      - { name: body, label: GraphQL response, type: object }
+    http:
+      method: POST
+      url: https://{shop}/api/{apiVersion}/graphql.json
+      bodyParam: body
+      bodyMode: json
+      responseType: json

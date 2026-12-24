@@ -1,0 +1,40 @@
+id: gemini
+name: Gemini API
+version: 1.0.0
+description: Gemini REST generateContent and embeddings.
+auth:
+  - type: apiKey
+    label: Gemini API key
+modules:
+  - id: generate_content
+    name: Generate content
+    kind: action
+    connection: required
+    connectionAuth: [apiKey]
+    input:
+      - { name: model, label: Model, type: string, required: true, default: gemini-2.5-flash }
+      - { name: body, label: GenerateContent body, type: object, required: true, credentialSurface: body }
+    output:
+      - { name: body, label: Gemini response, type: object }
+    http:
+      method: POST
+      url: https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent
+      bodyParam: body
+      bodyMode: json
+      responseType: json
+  - id: embed_content
+    name: Embed content
+    kind: action
+    connection: required
+    connectionAuth: [apiKey]
+    input:
+      - { name: model, label: Model, type: string, required: true, default: text-embedding-004 }
+      - { name: body, label: EmbedContent body, type: object, required: true, credentialSurface: body }
+    output:
+      - { name: body, label: Embedding response, type: object }
+    http:
+      method: POST
+      url: https://generativelanguage.googleapis.com/v1beta/models/{model}:embedContent
+      bodyParam: body
+      bodyMode: json
+      responseType: json

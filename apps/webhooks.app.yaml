@@ -1,0 +1,33 @@
+id: webhooks
+name: Webhooks
+version: 1.0.0
+description: Outgoing webhook calls. Incoming webhook triggers arrive in Phase 4.
+auth:
+  - type: none
+    label: No auth
+  - type: apiKey
+    label: API key
+  - type: bearer
+    label: Bearer token
+  - type: basic
+    label: Basic Auth
+  - type: customHeaders
+    label: Custom headers
+modules:
+  - id: send
+    name: Send webhook
+    kind: action
+    description: POST a JSON payload to a webhook URL.
+    connection: optional
+    input:
+      - { name: url, label: URL, type: string, required: true, credentialSurface: url }
+      - { name: payload, label: JSON payload, type: object, required: true, credentialSurface: body }
+    output:
+      - { name: status, label: Status, type: number }
+      - { name: body, label: Body, type: any }
+    http:
+      method: POST
+      url: "{+url}"
+      bodyParam: payload
+      bodyMode: json
+      responseType: auto

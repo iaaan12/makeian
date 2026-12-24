@@ -1,0 +1,65 @@
+id: google-sheets
+name: Google Sheets
+version: 1.0.0
+description: Read, append and update Google Sheets values.
+auth:
+  - type: oauth2
+    label: OAuth2 token set
+    authorizationUrl: https://accounts.google.com/o/oauth2/v2/auth
+    tokenUrl: https://oauth2.googleapis.com/token
+    scopes: [https://www.googleapis.com/auth/spreadsheets]
+  - type: bearer
+    label: Existing access token
+modules:
+  - id: get_values
+    name: Get values
+    kind: search
+    connection: required
+    connectionAuth: [oauth2, bearer]
+    input:
+      - { name: spreadsheetId, label: Spreadsheet ID, type: string, required: true }
+      - { name: range, label: Range, type: string, required: true }
+    output:
+      - { name: body, label: Values response, type: object }
+    http:
+      method: GET
+      url: https://sheets.googleapis.com/v4/spreadsheets/{spreadsheetId}/values/{range}
+      responseType: json
+  - id: append_values
+    name: Append values
+    kind: action
+    connection: required
+    connectionAuth: [oauth2, bearer]
+    input:
+      - { name: spreadsheetId, label: Spreadsheet ID, type: string, required: true }
+      - { name: range, label: Range, type: string, required: true }
+      - { name: valueInputOption, label: Value input option, type: string, default: USER_ENTERED }
+      - { name: body, label: Values body, type: object, required: true, credentialSurface: body }
+    output:
+      - { name: body, label: Append response, type: object }
+    http:
+      method: POST
+      url: https://sheets.googleapis.com/v4/spreadsheets/{spreadsheetId}/values/{range}:append
+      query: { valueInputOption: valueInputOption }
+      bodyParam: body
+      bodyMode: json
+      responseType: json
+  - id: update_values
+    name: Update values
+    kind: action
+    connection: required
+    connectionAuth: [oauth2, bearer]
+    input:
+      - { name: spreadsheetId, label: Spreadsheet ID, type: string, required: true }
+      - { name: range, label: Range, type: string, required: true }
+      - { name: valueInputOption, label: Value input option, type: string, default: USER_ENTERED }
+      - { name: body, label: Values body, type: object, required: true, credentialSurface: body }
+    output:
+      - { name: body, label: Update response, type: object }
+    http:
+      method: PUT
+      url: https://sheets.googleapis.com/v4/spreadsheets/{spreadsheetId}/values/{range}
+      query: { valueInputOption: valueInputOption }
+      bodyParam: body
+      bodyMode: json
+      responseType: json

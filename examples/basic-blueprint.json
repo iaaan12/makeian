@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "name": "Saludo manual",
+  "modules": [
+    {
+      "id": "manual-1",
+      "number": 1,
+      "app": "core",
+      "module": "manual",
+      "kind": "trigger",
+      "enabled": true,
+      "parameters": {},
+      "position": { "x": 80, "y": 160 }
+    },
+    {
+      "id": "compose-2",
+      "number": 2,
+      "app": "core",
+      "module": "compose",
+      "kind": "action",
+      "enabled": true,
+      "parameters": {
+        "message": "Hola {{1.name}}",
+        "copiedAge": "{{1.age}}"
+      },
+      "position": { "x": 340, "y": 160 }
+    }
+  ],
+  "connections": [
+    { "id": "route-1-2", "from": "manual-1", "to": "compose-2" }
+  ],
+  "settings": {
+    "timeoutMs": 30000,
+    "maxBundleBytes": 1048576,
+    "maxOperations": 10000,
+    "maxIterationDepth": 100
+  }
+}

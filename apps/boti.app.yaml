@@ -1,0 +1,27 @@
+id: boti
+name: BOTI
+version: 1.0.0
+description: Generic BOTI API actions for the user's WhatsApp chatbot service.
+auth:
+  - type: apiKey
+    label: BOTI API key
+  - type: bearer
+    label: BOTI bearer token
+modules:
+  - id: request
+    name: BOTI API request
+    kind: action
+    connection: required
+    connectionAuth: [apiKey, bearer]
+    input:
+      - { name: baseUrl, label: BOTI base URL, type: string, required: true, credentialSurface: url }
+      - { name: path, label: Path, type: string, required: true, credentialSurface: url }
+      - { name: body, label: Request body, type: object, credentialSurface: body }
+    output:
+      - { name: body, label: BOTI response, type: any }
+    http:
+      method: POST
+      url: "{+baseUrl}/{+path}"
+      bodyParam: body
+      bodyMode: json
+      responseType: auto

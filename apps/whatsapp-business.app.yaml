@@ -1,0 +1,25 @@
+id: whatsapp-business
+name: WhatsApp Business API
+version: 1.0.0
+description: Meta WhatsApp Cloud API message actions.
+auth:
+  - type: bearer
+    label: Cloud API token
+modules:
+  - id: send_message
+    name: Send message
+    kind: action
+    connection: required
+    connectionAuth: [bearer]
+    input:
+      - { name: graphVersion, label: Graph API version, type: string, default: v23.0 }
+      - { name: phoneNumberId, label: Phone number ID, type: string, required: true }
+      - { name: body, label: Message body, type: object, required: true, credentialSurface: body }
+    output:
+      - { name: body, label: WhatsApp response, type: object }
+    http:
+      method: POST
+      url: https://graph.facebook.com/{graphVersion}/{phoneNumberId}/messages
+      bodyParam: body
+      bodyMode: json
+      responseType: json
